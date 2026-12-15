@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Jinmi Olorunnishola, Information Designer</title>
-<meta name="claude:search" content="A one page personal portfolio for an information designer specialising in web and editorial design, based in Abuja, Nigeria. It lists tools, work experience, product and landing page designs, data projects with links to a Tableau dashboard and Medium data stories, education and certifications. Minimal, text first layout in the style of a developer résumé site, with a light and dark theme.">
+<meta name="claude:search" content="A one page personal portfolio for an information designer specialising in web, brand and editorial design, based in Abuja, Nigeria. It lists tools, work experience, product and landing page designs, data projects with links to a Tableau dashboard and Medium data stories, education and certifications. Minimal, text first layout in the style of a developer résumé site, with a light and dark theme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,15 +48,15 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 </style>
 <header>
   <div class="top">
-    <div><h1>Daniel Jinmi Olorunnishola</h1><p class="ttl">Information Designer | Web &amp; Editorial Design</p></div>
+    <div><h1>Daniel Jinmi Olorunnishola</h1><p class="ttl">Information Designer | Web, Brand &amp; Editorial Design</p></div>
     <div class="meta">
       <span><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Abuja</span>
-      <a class="u" href="https://drive.google.com/drive/folders/1lejueBeRTBywzfQMCdqJTfZymcjxwdEq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>CV</a>
+      <a class="u" href="https://drive.google.com/file/d/1h75USiYuWc9wvu5nRVgQBmUDrjfhVjbf/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>CV</a>
       <a class="u" href="mailto:danieljinmi@gmail.com">danieljinmi@gmail.com</a>
       <button id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
-  <p class="lead">I’m an Information Designer specialising in web and editorial design. For over five years I’ve designed websites, landing pages, infographics, presentations and print collateral that make complex information clear and easy to use. I also bring a background in data analysis with SQL, Power BI and Tableau.</p>
+  <p class="lead">I’m an Information Designer specialising in web, brand and editorial design. For over five years I’ve designed websites, landing pages, infographics, presentations and print collateral that make complex information clear and easy to use. I also bring a background in data analysis with SQL, Power BI and Tableau.</p>
   <ul class="tools">
     <li><svg viewBox="0 0 172 247" fill="none" stroke="currentColor" stroke-width="15.081"><path d="M164 46.5C164 67.763 146.763 85 125.5 85L86 85L86 8L125.5 8C146.763 8 164 25.237 164 46.5Z"/><path d="M8 46.5C8 67.763 25.237 85 46.5 85L86 85L86 8L46.5 8C25.237 8 8 25.237 8 46.5Z"/><path d="M8 123.5C8 144.764 25.237 162 46.5 162H86L86 85L46.5 85C25.237 85 8 102.238 8 123.5Z"/><path d="M8 200.5C8 221.763 25.485 239 46.748 239C68.288 239 86 221.539 86 200L86 162H46.5C25.237 162 8 179.237 8 200.5Z"/><path d="M86 123.5C86 144.764 103.237 162 124.5 162H125.5C146.763 162 164 144.764 164 123.5C164 102.238 146.763 85 125.5 85H124.5C103.237 85 86 102.238 86 123.5Z"/></svg>Figma</li>
     <li><svg viewBox="0 0 16 16"><path d="M3 1.5h10v4.5H8zM3 6h5l5 4.5H8v4.5L3 10.5z" fill="#3b3bf5"/></svg>Framer and Webflow</li>
@@ -84,7 +84,7 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
     <div>
       <h3 class="grp">Web and product design</h3>
       <div class="items" id="weblist"></div>
-      <h3 class="grp grp2">Editorial design</h3>
+      <h3 class="grp grp2">Brand and editorial design</h3>
       <div class="items" id="edtlist"></div>
     </div>
     <div>
@@ -190,7 +190,7 @@ document.getElementById('xplist').innerHTML=xp.map(([w,r,a,d])=>`<div class="row
 const card=([i,t,d,v,u])=>`<a class="pj" href="${u}" target="_blank" rel="noopener"><h3>${ic[i]}<span>${t}</span></h3><p>${d}</p><p class="via">${v}</p></a>`;
 document.getElementById('weblist').innerHTML=web.map(card).join('');
 document.getElementById('pjlist').innerHTML=pj.map(card).join('');
-document.getElementById('edtlist').innerHTML=[["book","Editorial work on Behance","Editorial and print layout projects, with more on the way.","Behance","https://www.behance.net/danielshola"]].map(card).join('');
+document.getElementById('edtlist').innerHTML=[["book","Brand and editorial work on Behance","Visual identities, editorial layouts and print design, with more projects on the way.","Behance","https://www.behance.net/danielshola"]].map(card).join('');
 document.getElementById('edlist').innerHTML=ed.map(([d,s])=>`<div><h3>${d}</h3><p>${s}</p></div>`).join('');
 
 const root=document.documentElement,btn=document.getElementById('theme');
