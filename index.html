@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daniel Jinmi Olorunnishola, Information Designer</title>
+<title>Daniel Jinmi Olorunnishola</title>
 <meta name="claude:search" content="A one page personal portfolio for an information designer specialising in web, brand and editorial design, based in Abuja, Nigeria. It lists tools, work experience, product and landing page designs, data projects with links to a Tableau dashboard and Medium data stories, education and certifications. Minimal, text first layout in the style of a developer résumé site, with a light and dark theme.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,16 +80,17 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 </style>
 <section class="sec" aria-labelledby="pjh">
   <h2 class="lbl" id="pjh">Selected Projects</h2>
-  <div class="two">
-    <div>
-      <h3 class="grp">Web and product design</h3>
-      <div class="items" id="weblist"></div>
-      <h3 class="grp grp2">Brand and editorial design</h3>
-      <div class="items" id="edtlist"></div>
-    </div>
+  <h3 class="grp">Web and product design</h3>
+  <div class="feat" id="webfeat"></div>
+  <div class="two webgrid" id="weblist"></div>
+  <div class="two" style="margin-top:44px">
     <div>
       <h3 class="grp">Data visualization</h3>
       <div class="items" id="pjlist"></div>
+    </div>
+    <div>
+      <h3 class="grp">Brand and editorial design</h3>
+      <div class="items" id="edtlist"></div>
     </div>
   </div>
 </section>
@@ -109,6 +110,8 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 48px}
 .items{display:grid;gap:22px}
 .pj{display:block}
+.th{display:block;width:100%;aspect-ratio:1600/1056;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:12px;background:var(--chip);transition:transform .2s}
+.pj:hover .th{transform:translateY(-2px)}
 .pj h3{font-size:16px;font-weight:500;margin:0;display:inline-flex;align-items:center;gap:8px}
 .pj h3 span{border-bottom:1px solid var(--line);transition:border-color .15s}
 .pj:hover h3 span{border-color:var(--ink)}
@@ -117,6 +120,11 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 .pj .via{font-size:13px;color:var(--mute);margin-top:4px;opacity:1}
 .grp{font-size:14px;font-weight:600;margin:0 0 16px}
 .grp2{margin-top:40px}
+.webgrid{row-gap:32px}
+.feat{margin-bottom:36px}
+.feat .th{aspect-ratio:auto;height:auto;object-fit:contain;border-radius:14px;margin-bottom:16px}
+.feat .pj h3{font-size:20px}
+.feat .pj p{font-size:15px;max-width:60ch}.webgrid>:first-child:nth-last-child(odd){grid-column:1/-1}
 .ed h3{font-size:16px;font-weight:500;margin:0}
 .ed p{font-size:14px;margin:3px 0 0;color:var(--mute)}
 @media(max-width:640px){.two{grid-template-columns:1fr}}
@@ -172,10 +180,11 @@ const ic={
   food:'<svg viewBox="0 0 16 16"><path d="M2 13l4-5 3 3 5-7" fill="none" stroke="#7a5af5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const web=[
-  ["web","AgentSpec","Platform for building secure AI agents that automate internal workflows for enterprise teams.","Product and landing page design","https://agentspec.ai/"],
-  ["web","Threadline","Risk platform that brings KYC, fraud detection and AML checks into one connected system.","Product and landing page design","https://thread-line.ai/"],
-  ["web","Heline Wellness","Landing page for a mental health and therapy service.","Landing page design","https://danieljinmi-o.github.io/heline-wellness/"],
-  ["web","Acme Group","Landing page for a consulting agency.","Landing page design","https://danieljinmi-o.github.io/acme-group/"]
+  ["web","Plainstack","Website for a technology consultancy that helps growing businesses with data, automation and cybersecurity.","Website design","https://danieljinmi-o.github.io/plainstack/","plainstack"],
+  ["web","AgentSpec","Platform for building secure AI agents that automate internal workflows for enterprise teams.","Product and landing page design","https://agentspec.ai/","agentspec"],
+  ["web","Threadline","Risk platform that brings KYC, fraud detection and AML checks into one connected system.","Product and landing page design","https://thread-line.ai/","threadline"],
+  ["web","Heline Wellness","Landing page for a mental health and therapy service.","Landing page design","https://danieljinmi-o.github.io/heline-wellness/","heline-wellness"],
+  ["web","Acme Group","Landing page for a consulting agency.","Landing page design","https://danieljinmi-o.github.io/acme-group/","acme-group"]
 ];
 const pj=[
   ["tab","Global health workforce","Interactive dashboard on where the world's doctors, nurses and dentists work, and how unevenly they are spread.","Tableau Public","https://public.tableau.com/app/profile/daniel.olorunnishola/viz/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1"],
@@ -187,8 +196,9 @@ const ed=[
   ["BSc Biotechnology","Nile University of Nigeria"]
 ];
 document.getElementById('xplist').innerHTML=xp.map(([w,r,a,d])=>`<div class="row"><div class="when">${w}</div><div><p class="role">${r} <span class="at">· ${a}</span></p><p class="what">${d}</p></div></div>`).join('');
-const card=([i,t,d,v,u])=>`<a class="pj" href="${u}" target="_blank" rel="noopener"><h3>${ic[i]}<span>${t}</span></h3><p>${d}</p><p class="via">${v}</p></a>`;
-document.getElementById('weblist').innerHTML=web.map(card).join('');
+const card=([i,t,d,v,u,th])=>`<a class="pj" href="${u}" target="_blank" rel="noopener">${th?`<img class="th" src="images/${th}.jpg" alt="${t} landing page" loading="lazy">`:''}<h3>${ic[i]}<span>${t}</span></h3><p>${d}</p><p class="via">${v}</p></a>`;
+document.getElementById('webfeat').innerHTML=card(web[0]);
+document.getElementById('weblist').innerHTML=web.slice(1).map(card).join('');
 document.getElementById('pjlist').innerHTML=pj.map(card).join('');
 document.getElementById('edtlist').innerHTML=[["book","Brand and editorial work on Behance","Visual identities, editorial layouts and print design, with more projects on the way.","Behance","https://www.behance.net/danielshola"]].map(card).join('');
 document.getElementById('edlist').innerHTML=ed.map(([d,s])=>`<div><h3>${d}</h3><p>${s}</p></div>`).join('');
