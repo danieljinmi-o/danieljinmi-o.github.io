@@ -57,7 +57,7 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
       <button id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
-  <p class="lead">I’m an Information Designer specialising in web, brand and editorial design. With five years of experience, I design websites, landing pages, infographics, presentations and print collateral that make complex information clear and easy to use. I also bring a background in data analysis with SQL, Power BI and Tableau.</p>
+  <p class="lead">I design websites, brands and editorial layouts that make complex information clear. Five years of experience, with a background in data analysis.</p>
   <ul class="tools">
     <li><svg viewBox="0 0 172 247" fill="none" stroke="currentColor" stroke-width="15.081"><path d="M164 46.5C164 67.763 146.763 85 125.5 85L86 85L86 8L125.5 8C146.763 8 164 25.237 164 46.5Z"/><path d="M8 46.5C8 67.763 25.237 85 46.5 85L86 85L86 8L46.5 8C25.237 8 8 25.237 8 46.5Z"/><path d="M8 123.5C8 144.764 25.237 162 46.5 162H86L86 85L46.5 85C25.237 85 8 102.238 8 123.5Z"/><path d="M8 200.5C8 221.763 25.485 239 46.748 239C68.288 239 86 221.539 86 200L86 162H46.5C25.237 162 8 179.237 8 200.5Z"/><path d="M86 123.5C86 144.764 103.237 162 124.5 162H125.5C146.763 162 164 144.764 164 123.5C164 102.238 146.763 85 125.5 85H124.5C103.237 85 86 102.238 86 123.5Z"/></svg>Figma</li>
     <li><svg viewBox="0 0 16 16"><path d="M3 1.5h10v4.5H8zM3 6h5l5 4.5H8v4.5L3 10.5z" fill="#3b3bf5"/></svg>Framer and Webflow</li>
@@ -113,7 +113,7 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 48px}
 .items{display:grid;gap:22px}
 .pj{display:block}
-.th{display:block;width:100%;aspect-ratio:1600/1056;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:12px;background:var(--chip);transition:transform .2s}
+.th{display:block;width:100%;height:auto;aspect-ratio:1600/1056;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:12px;background:var(--chip);transition:transform .2s}
 .pj:hover .th{transform:translateY(-2px)}
 .pj h3{font-size:16px;font-weight:500;margin:0;display:inline-flex;align-items:center;gap:8px}
 .pj h3 span{border-bottom:1px solid var(--line);transition:border-color .15s}
@@ -179,7 +179,7 @@ footer{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display
 #proj dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 36px;font-size:14px}
 #proj dt{color:var(--mute)}#proj dd{margin:0 0 0 6px}
 #proj dl div{display:flex}
-#proj img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--chip)}
+#proj .gal img,#proj>.zoom img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--chip)}
 #proj .gal{display:grid;gap:14px}
 #proj .r{display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 #proj .r img{height:100%;object-fit:cover}
@@ -190,6 +190,32 @@ footer{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display
 @media(max-width:600px){#proj .r{grid-template-columns:1fr}}
 </style>
 <article id="proj" hidden></article>
+<style>
+#proj .zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
+#proj .zoom:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,12,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px}
+#lb[hidden]{display:none}
+#lb .box{position:relative;width:min(860px,100%);height:min(640px,82vh);display:flex;flex-direction:column;background:var(--bg);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+#lb .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 18px;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
+#lb .track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#lb .track::-webkit-scrollbar{display:none}
+#lb .slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:20px 64px}
+#lb .slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+#lb button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer}
+#lb button:hover{background:var(--line)}
+#lb button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#lb .nav{position:absolute;top:calc(50% + 24px);transform:translateY(-50%)}
+#lb .prev{left:10px}#lb .next{right:10px}
+@media(max-width:700px){#lb{padding:12px}#lb .box{height:min(460px,62vh)}#lb .slide{padding:12px}#lb .nav{display:none}}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+ <div class="box">
+  <div class="bar"><span id="lbc" aria-live="polite"></span><button id="lbx" aria-label="Close viewer">✕</button></div>
+  <div class="track" id="lbt"></div>
+  <button class="nav prev" id="lbp" aria-label="Previous image">‹</button>
+  <button class="nav next" id="lbn" aria-label="Next image">›</button>
+ </div>
+</div>
 
 <footer>
   <nav class="links" aria-label="Elsewhere">
@@ -213,6 +239,7 @@ const xp=[
 ];
 const ic={
   tab:'<svg viewBox="0 0 100.2 98"><polygon fill="#E8762C" points="65.7,51.8 52,51.8 52,66.8 46.6,66.8 46.6,51.8 32.8,51.8 32.8,46.6 46.6,46.6 46.6,31.6 52,31.6 52,46.6 65.7,46.6"/><polygon fill="#C72035" points="38.2,70.3 25.9,70.3 25.9,56.8 21.3,56.8 21.3,70.3 8.8,70.3 8.8,74.3 21.3,74.3 21.3,87.6 25.9,87.6 25.9,74.3 38.2,74.3"/><polygon fill="#59879B" points="90.7,23 78.3,23 78.3,9.6 73.7,9.6 73.7,23 61.4,23 61.4,27.2 73.7,27.2 73.7,40.5 78.3,40.5 78.3,27.2 90.7,27.2"/><polygon fill="#5B6591" points="59.8,84.9 51.5,84.9 51.5,75.6 47.5,75.6 47.5,84.9 39,84.9 39,88.5 47.5,88.5 47.5,98 51.5,98 51.5,88.5 59.8,88.5"/><polygon fill="#EB912C" points="38.1,22.9 25.6,22.9 25.6,9.6 21.1,9.6 21.1,22.9 8.6,22.9 8.6,26.9 21.1,26.9 21.1,40.5 25.6,40.5 25.6,26.9 38.1,26.9"/><polygon fill="#5B6591" points="100.2,47.4 91.9,47.4 91.9,38.1 87.8,38.1 87.8,47.4 79.4,47.4 79.4,51 87.8,51 87.8,60.3 91.9,60.3 91.9,51 100.2,51"/><polygon fill="#1F447E" points="89.9,70.3 77.6,70.3 77.6,56.8 73,56.8 73,70.3 60.6,70.3 60.6,74.3 73,74.3 73,87.6 77.6,87.6 77.6,74.3 89.9,74.3"/><polygon fill="#7099A6" points="59.2,9.3 50.9,9.3 50.9,0 47.9,0 47.9,9.3 39.6,9.3 39.6,12.1 47.9,12.1 47.9,21.2 50.9,21.2 50.9,12.1 59.2,12.1"/><polygon fill="#7099A6" points="19.6,47.8 11.3,47.8 11.3,38.7 8.3,38.7 8.3,47.8 0,47.8 0,50.6 8.3,50.6 8.3,59.7 11.3,59.7 11.3,50.6 19.6,50.6"/></svg>',
+  health:'<svg viewBox="0 0 16 16" fill="none" stroke="#1f8a4c" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/><rect x="1.5" y="1.5" width="13" height="13" rx="3" stroke-width="1.4"/></svg>',
   air:'<svg viewBox="0 0 16 16" fill="none" stroke="#1d81a2" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 6h8.5a2.2 2.2 0 1 0-2.2-2.2"/><path d="M1.5 10h11a2 2 0 1 1-2 2"/></svg>',
   web:'<svg viewBox="0 0 16 16" fill="none" stroke="#2457d6" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M1.5 5.5h13"/><circle cx="3.6" cy="4" r=".4" fill="#2457d6"/></svg>',
   book:'<svg viewBox="0 0 16 16" fill="none" stroke="#d6366e" stroke-width="1.5" stroke-linejoin="round"><path d="M8 4C6.5 2.8 4.5 2.5 1.5 2.5v10c3 0 5 .3 6.5 1.5 1.5-1.2 3.5-1.5 6.5-1.5v-10c-3 0-5 .3-6.5 1.5z"/><path d="M8 4v10"/></svg>',
@@ -227,7 +254,7 @@ const web=[
   ["web","Acme Group","Landing page for a consulting agency.","Landing page design","https://danieljinmi-o.github.io/acme-group/","acme-group"]
 ];
 const pj=[
-  ["tab","Global health workforce","Interactive dashboard on where the world's doctors, nurses and dentists work, and how unevenly they are spread.","Tableau Public","https://public.tableau.com/app/profile/daniel.olorunnishola/viz/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1","tab:https://public.tableau.com/views/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1?:showVizHome=no&:embed=true&:display_count=n&:tabs=n&:toolbar=bottom"],
+  ["health","Nigeria's health workforce","Who makes up Nigeria's doctors, nurses, midwives and dentists, and how the workforce per 10,000 people has changed since 2003.","Datawrapper chart","https://datawrapper.dwcdn.net/8HxaV/3/","dw:https://datawrapper.dwcdn.net/8HxaV/3/"],
   ["air","Air pollution in Nigeria","Nigeria's air is about 13 times above the WHO guideline. After 33 years, it is where it started. A comparison with selected countries.","Data story on Medium","https://medium.com/@danieljinmi/nigerias-air-is-about-13-times-above-who-s-guideline-after-33-years-it-s-where-it-started-47735d2094b1","dw:https://datawrapper.dwcdn.net/6WxPZ/7/"],
   ["food","Food prices in Nigeria and Kenya","Food prices outran overall prices in both countries, but the stories behind the rise are very different.","Data story on Medium","https://medium.com/@danieljinmi/in-nigeria-and-kenya-food-prices-outran-prices-overall-the-stories-behind-it-are-very-different-ea8e11d881ff","dw:https://datawrapper.dwcdn.net/QGWlk/3/"]
 ];
@@ -269,10 +296,10 @@ const brand=[
    rows:[["00"],["01"],["02","04"],["03"],["05"]],
    url:"https://www.behance.net/gallery/255251425/Lantern-Hill-Press-Logo-Design"}
 ];
-document.getElementById('edtlist').innerHTML=brand.map(p=>`<a class="pj" href="#${p.id}"><img class="th" src="images/${p.id}.jpg" alt="${p.t} project preview" loading="lazy"><h3>${ic.pen}<span>${p.t}</span></h3><p>${p.card}</p><p class="via">${p.s}</p></a>`).join('');
+document.getElementById('edtlist').innerHTML=brand.map(p=>`<a class="pj" href="#${p.id}"><img class="th" src="images/${p.id}.webp" alt="${p.t} project preview" loading="lazy" decoding="async" width="800" height="528"><h3>${ic.pen}<span>${p.t}</span></h3><p>${p.card}</p><p class="via">${p.s}</p></a>`).join('');
 const home=document.getElementById('home'),pv=document.getElementById('proj');
 const page=i=>{const p=brand[i],pr=brand[(i+brand.length-1)%brand.length],nx=brand[(i+1)%brand.length];
-  const im=n=>`<img src="images/projects/${p.id}-${n}.jpg" alt="${p.t}" loading="lazy">`;
+  const all=p.rows.flat();const im=n=>`<button class="zoom" data-i="${all.indexOf(n)}" aria-label="View ${p.t} image ${all.indexOf(n)+1} larger"><img src="images/projects/${p.id}-${n}.webp" alt="${p.t}, image ${all.indexOf(n)+1}" loading="lazy" decoding="async"></button>`;
   return `<a class="back" href="#brand">← All brand projects</a>${im(p.rows[0][0])}
   <h1>${p.t}</h1><p class="sub">${p.s}</p><div class="body">${p.d.map(x=>`<p>${x}</p>`).join('')}</div>
   <dl>${p.m.map(([a,b])=>`<div><dt>${a}:</dt><dd>${b}</dd></div>`).join('')}</dl>
@@ -291,6 +318,19 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener(
 document.getElementById('edlist').innerHTML=ed.map(([d,s])=>`<div><h3>${d}</h3><p>${s}</p></div>`).join('');
 
 addEventListener('hashchange',route);route();
+{const lb=document.getElementById('lb'),tr=document.getElementById('lbt'),cnt=document.getElementById('lbc');let n=0,from=null;
+ const at=()=>Math.round(tr.scrollLeft/tr.clientWidth),upd=()=>{cnt.textContent=(at()+1)+' / '+n};
+ const go=i=>{i=Math.max(0,Math.min(n-1,i));tr.children[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+ const close=()=>{lb.hidden=true;document.body.style.overflow='';tr.innerHTML='';if(from)from.focus()};
+ pv.addEventListener('click',e=>{const b=e.target.closest('.zoom');if(!b)return;from=b;
+   const imgs=[...pv.querySelectorAll('.zoom img')].sort((a,c)=>a.closest('.zoom').dataset.i-c.closest('.zoom').dataset.i);n=imgs.length;
+   tr.innerHTML=imgs.map(x=>`<div class="slide"><img src="${x.getAttribute('src')}" alt="${x.alt}"></div>`).join('');
+   lb.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{tr.scrollLeft=tr.clientWidth*(+b.dataset.i);upd()});document.getElementById('lbx').focus()});
+ tr.addEventListener('scroll',upd,{passive:true});
+ document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>go(at()-1);document.getElementById('lbn').onclick=()=>go(at()+1);
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(at()+1);if(e.key==='ArrowLeft')go(at()-1)});
+ addEventListener('hashchange',()=>{if(!lb.hidden)close()});
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});}
 const root=document.documentElement,btn=document.getElementById('theme');
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const moon=btn.innerHTML;
