@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 </head>
 <body>
 <main class="wrap">
+<div id="home">
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
@@ -56,7 +57,7 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
       <button id="theme" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
-  <p class="lead">I’m an Information Designer specialising in web, brand and editorial design. For over five years I’ve designed websites, landing pages, infographics, presentations and print collateral that make complex information clear and easy to use. I also bring a background in data analysis with SQL, Power BI and Tableau.</p>
+  <p class="lead">I’m an Information Designer specialising in web, brand and editorial design. With five years of experience, I design websites, landing pages, infographics, presentations and print collateral that make complex information clear and easy to use. I also bring a background in data analysis with SQL, Power BI and Tableau.</p>
   <ul class="tools">
     <li><svg viewBox="0 0 172 247" fill="none" stroke="currentColor" stroke-width="15.081"><path d="M164 46.5C164 67.763 146.763 85 125.5 85L86 85L86 8L125.5 8C146.763 8 164 25.237 164 46.5Z"/><path d="M8 46.5C8 67.763 25.237 85 46.5 85L86 85L86 8L46.5 8C25.237 8 8 25.237 8 46.5Z"/><path d="M8 123.5C8 144.764 25.237 162 46.5 162H86L86 85L46.5 85C25.237 85 8 102.238 8 123.5Z"/><path d="M8 200.5C8 221.763 25.485 239 46.748 239C68.288 239 86 221.539 86 200L86 162H46.5C25.237 162 8 179.237 8 200.5Z"/><path d="M86 123.5C86 144.764 103.237 162 124.5 162H125.5C146.763 162 164 144.764 164 123.5C164 102.238 146.763 85 125.5 85H124.5C103.237 85 86 102.238 86 123.5Z"/></svg>Figma</li>
     <li><svg viewBox="0 0 16 16"><path d="M3 1.5h10v4.5H8zM3 6h5l5 4.5H8v4.5L3 10.5z" fill="#3b3bf5"/></svg>Framer and Webflow</li>
@@ -80,18 +81,20 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 </style>
 <section class="sec" aria-labelledby="pjh">
   <h2 class="lbl" id="pjh">Selected Projects</h2>
-  <h3 class="grp">Web and product design</h3>
-  <div class="feat" id="webfeat"></div>
-  <div class="two webgrid" id="weblist"></div>
-  <div class="two" style="margin-top:44px">
-    <div>
-      <h3 class="grp">Data visualization</h3>
-      <div class="items" id="pjlist"></div>
-    </div>
-    <div>
-      <h3 class="grp">Brand and editorial design</h3>
-      <div class="items" id="edtlist"></div>
-    </div>
+  <div class="tabs" role="tablist" aria-label="Project categories">
+    <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true">Web design</button>
+    <button role="tab" id="t-brand" aria-controls="p-brand" aria-selected="false" tabindex="-1">Brand design</button>
+    <button role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data visualization</button>
+  </div>
+  <div role="tabpanel" id="p-web" aria-labelledby="t-web">
+    <div class="feat" id="webfeat"></div>
+    <div class="two webgrid" id="weblist"></div>
+  </div>
+  <div role="tabpanel" id="p-brand" aria-labelledby="t-brand" hidden>
+    <div class="two webgrid" id="edtlist"></div>
+  </div>
+  <div role="tabpanel" id="p-data" aria-labelledby="t-data" hidden>
+    <div class="items vizlist" id="pjlist"></div>
   </div>
 </section>
 
@@ -119,8 +122,21 @@ h1{font-size:clamp(30px,6vw,40px);line-height:1.05;font-weight:600;letter-spacin
 .pj p{font-size:14px;margin:5px 0 0;opacity:.86}
 .pj .via{font-size:13px;color:var(--mute);margin-top:4px;opacity:1}
 .grp{font-size:14px;font-weight:600;margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;font-weight:500;color:var(--mute);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 12px;min-height:44px;cursor:pointer;transition:color .15s,border-color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+[role=tabpanel][hidden]{display:none}
 .grp2{margin-top:40px}
 .webgrid{row-gap:32px}
+.vizlist{gap:44px}
+.emb{position:relative;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-bottom:14px}
+.emb::before{content:"Loading interactive chart\2026";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#6b6e76}
+.emb.ph{display:grid;place-content:center;gap:6px;text-align:center;aspect-ratio:16/7;background:var(--chip)}
+.emb.ph::before{content:none}
+.emb.ph span{font-weight:500;font-size:15px}.emb.ph small{font-size:13px;color:var(--mute)}
+.emb iframe{position:relative;display:block;width:100%;border:0;background:transparent}
 .feat{margin-bottom:36px}
 .feat .th{aspect-ratio:auto;height:auto;object-fit:contain;border-radius:14px;margin-bottom:16px}
 .feat .pj h3{font-size:20px}
@@ -152,6 +168,29 @@ footer{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display
   </ul>
 </section>
 
+</div>
+
+<style>
+#proj .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);margin:0 0 28px;padding:10px 0}
+#proj .back:hover{color:var(--ink)}
+#proj h1{font-size:clamp(28px,5vw,38px);margin:28px 0 6px}
+#proj .sub{color:var(--mute);margin:0 0 20px;font-size:15px}
+#proj .body p{font-size:16px;max-width:64ch;margin:0 0 14px}
+#proj dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin:20px 0 36px;font-size:14px}
+#proj dt{color:var(--mute)}#proj dd{margin:0 0 0 6px}
+#proj dl div{display:flex}
+#proj img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--chip)}
+#proj .gal{display:grid;gap:14px}
+#proj .r{display:grid;gap:14px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+#proj .r img{height:100%;object-fit:cover}
+#proj .ext{display:inline-flex;align-items:center;gap:8px;margin:36px 0 0;font-size:15px;font-weight:500;border-bottom:1px solid var(--line)}
+#proj .ext:hover{border-color:var(--ink)}
+#proj .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+#proj .pager a{color:var(--mute);padding:10px 0}#proj .pager a:hover{color:var(--ink)}
+@media(max-width:600px){#proj .r{grid-template-columns:1fr}}
+</style>
+<article id="proj" hidden></article>
+
 <footer>
   <nav class="links" aria-label="Elsewhere">
     <a href="https://github.com/danieljinmi-o" target="_blank" rel="noopener"><svg viewBox="0 0 98 96" fill="currentColor"><path d="M41.44 69.385C28.807 67.854 19.906 58.762 19.906 46.99C19.906 42.205 21.629 37.037 24.5 33.592C23.256 30.434 23.447 23.734 24.883 20.959C28.711 20.48 33.879 22.49 36.941 25.266C40.578 24.117 44.406 23.543 49.096 23.543C53.785 23.543 57.613 24.117 61.059 25.17C64.025 22.49 69.289 20.48 73.117 20.959C74.457 23.543 74.648 30.242 73.404 33.496C76.467 37.133 78.094 42.014 78.094 46.99C78.094 58.762 69.193 67.662 56.369 69.289C59.623 71.395 61.824 75.988 61.824 81.252L61.824 91.205C61.824 94.076 64.217 95.703 67.088 94.555C84.41 87.951 98 70.629 98 49.191C98 22.107 75.988 0 48.904 0C21.82 0 0 22.107 0 49.191C0 70.438 13.494 88.047 31.678 94.65C34.262 95.607 36.75 93.885 36.75 91.301L36.75 83.645C35.41 84.219 33.688 84.602 32.156 84.602C25.84 84.602 22.107 81.156 19.428 74.744C18.375 72.16 17.227 70.629 15.025 70.342C13.877 70.246 13.494 69.768 13.494 69.193C13.494 68.045 15.408 67.184 17.322 67.184C20.098 67.184 22.49 68.906 24.979 72.447C26.893 75.223 28.902 76.467 31.295 76.467C33.688 76.467 35.219 75.605 37.42 73.404C39.047 71.777 40.291 70.342 41.44 69.385Z"/></svg>GitHub</a>
@@ -177,6 +216,7 @@ const ic={
   air:'<svg viewBox="0 0 16 16" fill="none" stroke="#1d81a2" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 6h8.5a2.2 2.2 0 1 0-2.2-2.2"/><path d="M1.5 10h11a2 2 0 1 1-2 2"/></svg>',
   web:'<svg viewBox="0 0 16 16" fill="none" stroke="#2457d6" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M1.5 5.5h13"/><circle cx="3.6" cy="4" r=".4" fill="#2457d6"/></svg>',
   book:'<svg viewBox="0 0 16 16" fill="none" stroke="#d6366e" stroke-width="1.5" stroke-linejoin="round"><path d="M8 4C6.5 2.8 4.5 2.5 1.5 2.5v10c3 0 5 .3 6.5 1.5 1.5-1.2 3.5-1.5 6.5-1.5v-10c-3 0-5 .3-6.5 1.5z"/><path d="M8 4v10"/></svg>',
+  pen:'<svg viewBox="0 0 16 16" fill="none" stroke="#d6366e" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.5l4.5 5.5L8 14.5 3.5 7z"/><circle cx="8" cy="8" r="1.3"/><path d="M8 1.5v5.2"/></svg>',
   food:'<svg viewBox="0 0 16 16"><path d="M2 13l4-5 3 3 5-7" fill="none" stroke="#7a5af5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const web=[
@@ -187,22 +227,70 @@ const web=[
   ["web","Acme Group","Landing page for a consulting agency.","Landing page design","https://danieljinmi-o.github.io/acme-group/","acme-group"]
 ];
 const pj=[
-  ["tab","Global health workforce","Interactive dashboard on where the world's doctors, nurses and dentists work, and how unevenly they are spread.","Tableau Public","https://public.tableau.com/app/profile/daniel.olorunnishola/viz/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1"],
-  ["air","Air pollution in Nigeria","Nigeria's air is about 13 times above the WHO guideline. After 33 years, it is where it started. A comparison with selected countries.","Data story on Medium","https://medium.com/@danieljinmi/nigerias-air-is-about-13-times-above-who-s-guideline-after-33-years-it-s-where-it-started-47735d2094b1"],
-  ["food","Food prices in Nigeria and Kenya","Food prices outran overall prices in both countries, but the stories behind the rise are very different.","Data story on Medium","https://medium.com/@danieljinmi/in-nigeria-and-kenya-food-prices-outran-prices-overall-the-stories-behind-it-are-very-different-ea8e11d881ff"]
+  ["tab","Global health workforce","Interactive dashboard on where the world's doctors, nurses and dentists work, and how unevenly they are spread.","Tableau Public","https://public.tableau.com/app/profile/daniel.olorunnishola/viz/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1","tab:https://public.tableau.com/views/GlobalDistributionofHealthServicesWorkersDoctorsNursesDentists_/Dashboard1?:showVizHome=no&:embed=true&:display_count=n&:tabs=n&:toolbar=bottom"],
+  ["air","Air pollution in Nigeria","Nigeria's air is about 13 times above the WHO guideline. After 33 years, it is where it started. A comparison with selected countries.","Data story on Medium","https://medium.com/@danieljinmi/nigerias-air-is-about-13-times-above-who-s-guideline-after-33-years-it-s-where-it-started-47735d2094b1","dw:https://datawrapper.dwcdn.net/6WxPZ/7/"],
+  ["food","Food prices in Nigeria and Kenya","Food prices outran overall prices in both countries, but the stories behind the rise are very different.","Data story on Medium","https://medium.com/@danieljinmi/in-nigeria-and-kenya-food-prices-outran-prices-overall-the-stories-behind-it-are-very-different-ea8e11d881ff","dw:https://datawrapper.dwcdn.net/QGWlk/3/"]
 ];
 const ed=[
   ["Master of Information Technology","Miva Open University"],
   ["BSc Biotechnology","Nile University of Nigeria"]
 ];
 document.getElementById('xplist').innerHTML=xp.map(([w,r,a,d])=>`<div class="row"><div class="when">${w}</div><div><p class="role">${r} <span class="at">· ${a}</span></p><p class="what">${d}</p></div></div>`).join('');
-const card=([i,t,d,v,u,th])=>`<a class="pj" href="${u}" target="_blank" rel="noopener">${th?`<img class="th" src="images/${th}.jpg" alt="${t} landing page" loading="lazy">`:''}<h3>${ic[i]}<span>${t}</span></h3><p>${d}</p><p class="via">${v}</p></a>`;
+const card=([i,t,d,v,u,th])=>`<a class="pj" href="${u}" target="_blank" rel="noopener">${th?`<img class="th" src="images/${th}.jpg" alt="${t} project preview" loading="lazy">`:''}<h3>${ic[i]}<span>${t}</span></h3><p>${d}</p><p class="via">${v}</p></a>`;
 document.getElementById('webfeat').innerHTML=card(web[0]);
 document.getElementById('weblist').innerHTML=web.slice(1).map(card).join('');
-document.getElementById('pjlist').innerHTML=pj.map(card).join('');
-document.getElementById('edtlist').innerHTML=[["book","Brand and editorial work on Behance","Visual identities, editorial layouts and print design, with more projects on the way.","Behance","https://www.behance.net/danielshola"]].map(card).join('');
+document.getElementById('pjlist').innerHTML=pj.map(([i,t,d,v,u,e])=>{const [k,src]=[e.slice(0,e.indexOf(':')),e.slice(e.indexOf(':')+1)];
+  const live=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  return `<div>${live?`<div class="emb"><iframe src="${src}" title="${t}, interactive chart" loading="lazy" scrolling="no" style="height:${k==='tab'?620:460}px"></iframe></div>`:`<a class="emb ph" href="${src}" target="_blank" rel="noopener"><span>Interactive chart</span><small>Loads on the live site. Open it here ↗</small></a>`}${card([i,t,d,v,u])}</div>`}).join('');
+addEventListener('message',ev=>{const h=ev.data&&ev.data['datawrapper-height'];if(!h)return;for(const f of document.querySelectorAll('.emb iframe'))if(f.contentWindow===ev.source)for(const id in h)f.style.height=h[id]+'px'});
+const brand=[
+  {id:"capital-foodie",t:"The Capital Foodie",s:"Brand identity",
+   card:"Brand identity for an Abuja food reviewer, with a warm orange, brown and cream palette across stationery and merchandise.",
+   d:["A brand identity for The Capital Foodie, a food reviewer in Abuja who tells her followers which restaurants and street food spots are worth their money.","Most food reviewers in the city look alike, so the brand had to stand out in a busy feed and still feel warm to both restaurant owners and followers. The logo pairs tall, slim letters with a simple bowl, and one stroke runs from Capital down into Foodie to tie the two words together. Orange, brown and cream carry that warmth across a notebook, pouch, hoodie, cap and business card."],
+   m:[["Role","Full identity"],["Tools","Affinity"],["Time","2 weeks"]],
+   rows:[["00"],["04"],["03","05","07"],["11"]],
+   url:"https://www.behance.net/gallery/259953741/The-Capital-Foodie-Brand-Identity"},
+  {id:"small-acts-big-planet",t:"Small Acts, Big Planet",s:"Poster series",
+   card:"A series of six sustainability posters, each tied to a real environmental day and built on one shared grid.",
+   d:["Six posters that present everyday climate action with the energy of an event flyer. Each one covers a theme (green spaces, clothes swapping, ocean life, cooler cities, clean energy and clean air) and links to a real environmental day, so the series works all year round.","Every poster sits on the same 1080 by 1350 px grid of 6 columns and 8 rows. A clear type hierarchy puts the headline first, then the date, then the supporting message. The shared structure keeps six very different posters reading as one body of work."],
+   m:[["Role","Concept and design"]],
+   rows:[["04"],["00"],["01"],["02"],["03"]],
+   url:"https://www.behance.net/gallery/258249175/Small-Acts-Big-Planet-A-Sustainability-Poster-Series"},
+  {id:"sprout-and-city",t:"Sprout & City",s:"Brand identity",
+   card:"Brand identity for a premium seed and planting vendor for city dwellers, from logo to packaging and merchandise.",
+   d:["Sprout & City is a premium seed and planting vendor for city dwellers with little space to grow.","The brand brings contemporary design to botanical utility. It offers curated heirloom seeds, organic growing mediums and simple starter kits. The identity runs from the logo and colour palette through to packaging, merchandise and tote bags."],
+   m:[["Role","Brand identity"]],
+   rows:[["00"],["01"],["08"],["09","11"],["05"]],
+   url:"https://www.behance.net/gallery/249901267/Sprout-City"},
+  {id:"lantern-hill-press",t:"Lantern Hill Press",s:"Logo and identity",
+   card:"Logo and identity for a book publisher, shown on books, bookmarks, tote bags and stationery.",
+   d:["A logo and identity for Lantern Hill Press, a book publisher.","A lantern inside a frame sits beside a classic serif wordmark, in a palette of dark taupe, cream and steel blue. The identity is shown on books, bookmarks, tote bags and stationery."],
+   m:[["Role","Logo and identity"]],
+   rows:[["00"],["01"],["02","04"],["03"],["05"]],
+   url:"https://www.behance.net/gallery/255251425/Lantern-Hill-Press-Logo-Design"}
+];
+document.getElementById('edtlist').innerHTML=brand.map(p=>`<a class="pj" href="#${p.id}"><img class="th" src="images/${p.id}.jpg" alt="${p.t} project preview" loading="lazy"><h3>${ic.pen}<span>${p.t}</span></h3><p>${p.card}</p><p class="via">${p.s}</p></a>`).join('');
+const home=document.getElementById('home'),pv=document.getElementById('proj');
+const page=i=>{const p=brand[i],pr=brand[(i+brand.length-1)%brand.length],nx=brand[(i+1)%brand.length];
+  const im=n=>`<img src="images/projects/${p.id}-${n}.jpg" alt="${p.t}" loading="lazy">`;
+  return `<a class="back" href="#brand">← All brand projects</a>${im(p.rows[0][0])}
+  <h1>${p.t}</h1><p class="sub">${p.s}</p><div class="body">${p.d.map(x=>`<p>${x}</p>`).join('')}</div>
+  <dl>${p.m.map(([a,b])=>`<div><dt>${a}:</dt><dd>${b}</dd></div>`).join('')}</dl>
+  <div class="gal">${p.rows.slice(1).map(r=>`<div class="r" style="--n:${r.length}">${r.map(im).join('')}</div>`).join('')}</div>
+  <a class="ext" href="${p.url}" target="_blank" rel="noopener">See the full case study on Behance ↗</a>
+  <nav class="pager" aria-label="More projects"><a href="#${pr.id}">← ${pr.t}</a><a href="#${nx.id}">${nx.t} →</a></nav>`};
+let lastY=0;
+const route=()=>{const h=location.hash.slice(1),i=brand.findIndex(p=>p.id===h);
+  if(i>-1){if(!home.hidden)lastY=scrollY;pv.innerHTML=page(i);home.hidden=true;pv.hidden=false;document.title=brand[i].t+' · Daniel Jinmi Olorunnishola';scrollTo(0,0);return}
+  const was=!pv.hidden;pv.hidden=true;home.hidden=false;document.title='Daniel Jinmi Olorunnishola';
+  if(h==='brand'){pick(document.getElementById('t-brand'));document.getElementById('pjh').scrollIntoView()}else if(was)scrollTo(0,lastY)};
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true)}})});
 document.getElementById('edlist').innerHTML=ed.map(([d,s])=>`<div><h3>${d}</h3><p>${s}</p></div>`).join('');
 
+addEventListener('hashchange',route);route();
 const root=document.documentElement,btn=document.getElementById('theme');
 const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const moon=btn.innerHTML;
